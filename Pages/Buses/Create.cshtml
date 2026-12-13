@@ -1,0 +1,23 @@
+@page
+@model CityTransport.Pages.Buses.CreateModel
+@{
+    ViewData["Title"] = "Додати автобус";
+    ViewData["Active"] = "bus";
+}
+
+<h1>Додати автобус</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <partial name="_BusForm" for="Bus" />
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a asp-page="Index" class="btn btn-secondary">Назад до списку</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

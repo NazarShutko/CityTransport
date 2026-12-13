@@ -1,0 +1,41 @@
+@page
+@model CityTransport.Pages.FavoritesModel
+@{
+    ViewData["Title"] = "Улюблені маршрути";
+    ViewData["Active"] = "favorites";
+}
+
+<h1>Улюблені маршрути</h1>
+
+@if (Model.Favorites.Count == 0)
+{
+    <p>Улюблених маршрутів немає. Додайте їх на сторінці <a asp-page="/Routes/Index">Маршрути</a>.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Номер</th>
+                <th>Початкова зупинка</th>
+                <th>Кінцева зупинка</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in Model.Favorites)
+            {
+                <tr>
+                    <td>@f.Route?.Number</td>
+                    <td>@f.Route?.StartStop</td>
+                    <td>@f.Route?.EndStop</td>
+                    <td>
+                        <form method="post" asp-page-handler="Remove" asp-route-routeId="@f.RouteId">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

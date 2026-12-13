@@ -1,0 +1,19 @@
+@model Bus
+
+<div class="card h-100">
+    <div class="card-body">
+        <h5 class="card-title">
+            @Model.BoardNumber
+            @if (Model.Year < 2010)
+            {
+                <span class="badge bg-warning text-dark">Старий</span>
+            }
+        </h5>
+        <p class="card-text">
+            @Model.ModelName, @Model.Year р.<br />
+            Маршрут: @Model.Route?.Number<br />
+            Місць: @Model.Seats
+        </p>
+        <a asp-page="/Buses/Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+    </div>
+</div>

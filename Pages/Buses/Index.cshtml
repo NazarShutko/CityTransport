@@ -1,0 +1,110 @@
+@page
+@model CityTransport.Pages.Buses.IndexModel
+@{
+    ViewData["Title"] = "Автобуси";
+    ViewData["Active"] = "bus";
+}
+
+<h1>Автобуси</h1>
+
+<p>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="Create" class="btn btn-primary">Додати автобус</a>
+    }
+    <a asp-page="Index" asp-all-route-data='Model.Link(viewMode: "table")' class="btn btn-outline-secondary">Таблиця</a>
+    <a asp-page="Index" asp-all-route-data='Model.Link(viewMode: "cards")' class="btn btn-outline-secondary">Картки</a>
+</p>
+
+<form method="get" class="row g-2 mb-3">
+    <input type="hidden" asp-for="Sort" />
+    <input type="hidden" asp-for="ViewMode" />
+    <div class="col-md-4">
+        <input asp-for="Search" class="form-control" placeholder="Бортовий номер або модель" />
+    </div>
+    <div class="col-md-3">
+        <select asp-for="RouteId" asp-items="Model.RouteOptions" class="form-select">
+            <option value="">Усі маршрути</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input asp-for="MinSeats" class="form-control" placeholder="Місць від" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-secondary">Знайти</button>
+        <a asp-page="Index" class="btn btn-outline-secondary">Скинути</a>
+    </div>
+</form>
+
+@if (Model.Buses.TotalCount == 0)
+{
+    <p>Нічого не знайдено</p>
+}
+else
+{
+    <p>Знайдено: @Model.Buses.TotalCount</p>
+
+    if (Model.ViewMode == "cards")
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+            @foreach (var b in Model.Buses)
+            {
+                <div class="col">
+                    <partial name="_BusCard" model="b" />
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Бортовий номер</th>
+                        <th>Модель</th>
+                        <th>Маршрут</th>
+                        <th><a asp-page="Index" asp-all-route-data='Model.Link(Model.SortLink("year"))'>Рік @Model.Arrow("year")</a></th>
+                        <th><a asp-page="Index" asp-all-route-data='Model.Link(Model.SortLink("seats"))'>Місць @Model.Arrow("seats")</a></th>
+                        <th>Вартість</th>
+                        <th>Техогляд</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model.Buses)
+                    {
+                        <tr class="@(b.Year < 2010 ? "table-warning" : "")">
+                            <td>@b.BoardNumber</td>
+                            <td>@b.ModelName</td>
+                            <td>@b.Route?.Number</td>
+                            <td>@b.Year</td>
+                            <td>@b.Seats</td>
+                            <td>@b.Price.ToString("N0") грн</td>
+                            <td>@b.LastInspection.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <a asp-page="Details" asp-route-id="@b.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-page="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-secondary">Редагувати</a>
+                                    <form method="post" asp-page-handler="Delete" asp-route-id="@b.Id" class="d-inline" onsubmit="return confirm('Видалити автобус?')">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.Buses.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.Buses.PageIndex ? "active" : "")">
+                <a class="page-link" asp-page="Index" asp-all-route-data="Model.Link(page: i)">@i</a>
+            </li>
+        }
+    </ul>
+}

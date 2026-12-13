@@ -1,0 +1,8 @@
+@page "{year:int:range(2000,2030)}"
+@{
+    ViewData["Title"] = "Автобуси за роком";
+    ViewData["Active"] = "bus";
+}
+
+<h1>Автобуси @RouteData.Values["year"] року випуску</h1>
+<p>Рік випуску: @RouteData.Values["year"] (допустимий діапазон 2000–2030).</p>

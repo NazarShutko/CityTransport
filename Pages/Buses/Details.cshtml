@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model CityTransport.Pages.Buses.DetailsModel
+@{
+    ViewData["Title"] = "Деталі автобуса";
+    ViewData["Active"] = "bus";
+}
+
+<h1>Автобус @Model.Bus.BoardNumber</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.ModelName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Bus.ModelName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.Route)</dt>
+    <dd class="col-sm-9">@Model.Bus.Route?.Number (@Model.Bus.Route?.StartStop - @Model.Bus.Route?.EndStop)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.Year)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Bus.Year)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.Seats)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Bus.Seats)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.Price)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Bus.Price)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.LastInspection)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Bus.LastInspection)</dd>
+</dl>
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-page="Edit" asp-route-id="@Model.Bus.Id" class="btn btn-primary">Редагувати</a>
+    <a asp-page="Delete" asp-route-id="@Model.Bus.Id" class="btn btn-danger">Видалити</a>
+}
+<a asp-page="Index" class="btn btn-secondary">Назад до списку</a>

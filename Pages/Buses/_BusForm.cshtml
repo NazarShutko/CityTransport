@@ -1,0 +1,41 @@
+@model Bus
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="BoardNumber" class="form-label required"></label>
+        <input asp-for="BoardNumber" class="form-control" placeholder="КР-123" />
+        <span asp-validation-for="BoardNumber" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="ModelName" class="form-label required"></label>
+        <input asp-for="ModelName" class="form-control" />
+        <span asp-validation-for="ModelName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Year" class="form-label required"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Seats" class="form-label required"></label>
+        <input asp-for="Seats" class="form-control" />
+        <span asp-validation-for="Seats" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Price" class="form-label required"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="LastInspection" class="form-label required"></label>
+        <input asp-for="LastInspection" class="form-control" />
+        <span asp-validation-for="LastInspection" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="RouteId" class="form-label required"></label>
+        <select asp-for="RouteId" asp-items="ViewBag.Routes" class="form-select">
+            <option value="">-- оберіть маршрут --</option>
+        </select>
+        <span asp-validation-for="RouteId" class="text-danger"></span>
+    </div>
+</div>

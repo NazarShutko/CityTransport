@@ -1,0 +1,24 @@
+@page "{id:int}"
+@model CityTransport.Pages.Buses.EditModel
+@{
+    ViewData["Title"] = "Редагувати автобус";
+    ViewData["Active"] = "bus";
+}
+
+<h1>Редагувати автобус</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Bus.Id" />
+            <partial name="_BusForm" for="Bus" />
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a asp-page="Index" class="btn btn-secondary">Назад до списку</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

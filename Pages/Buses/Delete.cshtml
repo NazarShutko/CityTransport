@@ -1,0 +1,24 @@
+@page "{id:int}"
+@model CityTransport.Pages.Buses.DeleteModel
+@{
+    ViewData["Title"] = "Видалити автобус";
+    ViewData["Active"] = "bus";
+}
+
+<h1>Видалити автобус</h1>
+
+<div class="alert alert-danger">Цю дію неможливо скасувати. Ви впевнені, що хочете видалити цей автобус?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.BoardNumber)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Bus.BoardNumber)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.ModelName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Bus.ModelName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Bus.Route)</dt>
+    <dd class="col-sm-9">@Model.Bus.Route?.Number</dd>
+</dl>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-page="Index" class="btn btn-secondary">Скасувати</a>
+</form>

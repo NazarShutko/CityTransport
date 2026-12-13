@@ -1,0 +1,41 @@
+@page
+@{
+    ViewData["Title"] = "Головна";
+    ViewData["Active"] = "home";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <h1 class="display-5 fw-bold">Сайт міського транспорту</h1>
+    <p class="fs-5">Облік автобусів та довідник маршрутів міста.</p>
+    <a asp-page="/Buses/Index" class="btn btn-primary btn-lg">Перейти до автобусів</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Автобуси</h5>
+                <p class="card-text">Список автобусів з пошуком, фільтрами та сортуванням.</p>
+                <a asp-page="/Buses/Index" class="btn btn-outline-primary">Відкрити</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Маршрути</h5>
+                <p class="card-text">Маршрути міста та кількість автобусів на кожному.</p>
+                <a asp-page="/Routes/Index" class="btn btn-outline-primary">Відкрити</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Улюблені</h5>
+                <p class="card-text">Ваші улюблені маршрути. Доступно після входу.</p>
+                <a asp-page="/Favorites" class="btn btn-outline-primary">Відкрити</a>
+            </div>
+        </div>
+    </div>
+</div>

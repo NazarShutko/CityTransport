@@ -1,0 +1,16 @@
+@page "{number?}"
+@{
+    ViewData["Title"] = "Інформація про маршрут";
+    ViewData["Active"] = "routes";
+    var number = RouteData.Values["number"]?.ToString();
+}
+
+<h1>Інформація про маршрут</h1>
+@if (string.IsNullOrEmpty(number))
+{
+    <p>Вкажіть номер маршруту в адресі, наприклад: <a href="/Routes/Info/5">/Routes/Info/5</a></p>
+}
+else
+{
+    <p>Інформація про: @number</p>
+}

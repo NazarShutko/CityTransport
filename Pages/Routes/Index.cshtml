@@ -1,0 +1,38 @@
+@page
+@model CityTransport.Pages.Routes.IndexModel
+@{
+    ViewData["Title"] = "Маршрути";
+    ViewData["Active"] = "routes";
+}
+
+<h1>Маршрути</h1>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Номер</th>
+                <th>Початкова зупинка</th>
+                <th>Кінцева зупинка</th>
+                <th>Кількість автобусів</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Routes)
+            {
+                <tr>
+                    <td>@r.Number</td>
+                    <td>@r.StartStop</td>
+                    <td>@r.EndStop</td>
+                    <td>@r.Buses.Count</td>
+                    <td>
+                        <form method="post" asp-page-handler="Favorite" asp-route-id="@r.Id">
+                            <button type="submit" class="btn btn-sm btn-outline-warning">До улюблених</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,23 @@
+.required::after {
+    content: " *";
+    color: #dc3545;
+}
+
+.input-validation-error {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.field-validation-error {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+}

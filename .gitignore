@@ -1,0 +1,19 @@
+## Visual Studio / .NET
+.vs/
+bin/
+obj/
+publish/
+publish-sc/
+*.user
+*.suo
+*.userprefs
+*.log
+[Dd]ebug/
+[Rr]elease/
+.vscode/
+.idea/
+*.DotSettings.user
+packages/
+TestResults/
+.DS_Store
+Thumbs.db
